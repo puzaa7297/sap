@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .quiz-container {
+        background: white;
+        padding: 25px;
+        width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-bottom: 15px;
+    }
+
+    .option {
+        margin: 10px 0;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .score {
+        font-size: 20px;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">Question text</h2>
+
+    <div class="option">
+        <input type="radio" name="answer" id="a">
+        <label for="a" id="optionA"></label>
+    </div>
+
+    <div class="option">
+        <input type="radio" name="answer" id="b">
+        <label for="b" id="optionB"></label>
+    </div>
+
+    <div class="option">
+        <input type="radio" name="answer" id="c">
+        <label for="c" id="optionC"></label>
+    </div>
+
+    <div class="option">
+        <input type="radio" name="answer" id="d">
+        <label for="d" id="optionD"></label>
+    </div>
+
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "What does HTML stand for?",
+            a: "Hyper Text Markup Language",
+            b: "High Text Machine Language",
+            c: "Hyperlinks Text Mark Language",
+            d: "None of these",
+            correct: "a"
+        },
+        {
+            question: "Which language is used for styling web pages?",
+            a: "HTML",
+            b: "CSS",
+            c: "Java",
+            d: "Python",
+            correct: "b"
+        },
+        {
+            question: "Which is used for web scripting?",
+            a: "C++",
+            b: "Java",
+            c: "JavaScript",
+            d: "Python",
+            correct: "c"
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionA = document.getElementById("optionA");
+    const optionB = document.getElementById("optionB");
+    const optionC = document.getElementById("optionC");
+    const optionD = document.getElementById("optionD");
+
+    const answers = document.querySelectorAll('input[name="answer"]');
+
+    loadQuestion();
+
+    function loadQuestion() {
+        deselectAnswers();
+        const q = quizData[currentQuestion];
+        questionEl.innerText = q.question;
+        optionA.innerText = q.a;
+        optionB.innerText = q.b;
+        optionC.innerText = q.c;
+        optionD.innerText = q.d;
+    }
+
+    function getSelected() {
+        let selected;
+        answers.forEach(answer => {
+            if (answer.checked) {
+                selected = answer.id;
+            }
+        });
+        return selected;
+    }
+
+    function deselectAnswers() {
+        answers.forEach(answer => answer.checked = false);
+    }
+
+    function nextQuestion() {
+        const selected = getSelected();
+
+        if (!selected) {
+            alert("Please select an answer");
+            return;
+        }
+
+        if (selected === quizData[currentQuestion].correct) {
+            score++;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            document.querySelector(".quiz-container").innerHTML = `
+                <p class="score">
+                    You scored <strong>${score}</strong> out of <strong>${quizData.length}</strong>
+                </p>
+                <button onclick="location.reload()">Restart Quiz</button>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+h2 {
+    text-align: center;
+}
+
+form input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+
+button {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+}
+
+.success {
+    color: green;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+.highlight {
+    background-color: #d1f0ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Registration</h2>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+        <button type="submit">Add Student</button>
+    </form>
+
+    <p id="message"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentList">
+        </tbody>
+    </table>
+</div>
+
+<script>
+// DOM selection
+const form = document.getElementById("studentForm");
+const studentList = document.getElementById("studentList");
+const message = document.getElementById("message");
+
+// Form submit event
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Validation using if
+    if (name === "" || email === "" || password === "" || confirmPassword === "") {
+        showMessage("All fields are required", "error");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match", "error");
+        return;
+    }
+
+    // Add student
+    addStudent(name, email);
+    showMessage(`Student ${name} added successfully`, "success");
+    form.reset();
+});
+
+// Function to add student
+const addStudent = (name, email) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${email}</td>
+        <td><button class="delete">Delete</button></td>
+    `;
+
+    studentList.appendChild(row);
+};
+
+// Event delegation (delete + highlight)
+studentList.addEventListener("click", function(e) {
+
+    // Delete button
+    if (e.target.classList.contains("delete")) {
+        e.target.parentElement.parentElement.remove();
+    }
+
+    // Highlight row
+    if (e.target.tagName === "TD") {
+        let rows = studentList.querySelectorAll("tr");
+
+        // for loop
+        for (let row of rows) {
+            row.classList.remove("highlight");
+        }
+
+        e.target.parentElement.classList.add("highlight");
+    }
+});
+
+// Message display
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+
+    setTimeout(() => {
+        message.textContent = "";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

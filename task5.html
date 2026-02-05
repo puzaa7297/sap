@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Expense Tracker</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 20px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0;
+    }
+
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .summary {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px;
+        margin-bottom: 5px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .income {
+        color: green;
+    }
+
+    .expense {
+        color: red;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Expense Tracker</h2>
+
+    <h3>Balance: ₹<span id="balance">0</span></h3>
+
+    <div class="summary">
+        <p>Income: ₹<span id="income">0</span></p>
+        <p>Expense: ₹<span id="expense">0</span></p>
+    </div>
+
+    <input type="text" id="text" placeholder="Enter description">
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+
+    <button onclick="addTransaction()">Add</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+    let income = 0;
+    let expense = 0;
+
+    function addTransaction() {
+        const text = document.getElementById("text").value;
+        const amount = Number(document.getElementById("amount").value);
+        const type = document.getElementById("type").value;
+
+        if (text === "" || amount === 0) {
+            alert("Please enter valid details");
+            return;
+        }
+
+        const li = document.createElement("li");
+
+        if (type === "income") {
+            income += amount;
+            li.classList.add("income");
+            li.innerHTML = `<span>${text}</span><span>+₹${amount}</span>`;
+        } else {
+            expense += amount;
+            li.classList.add("expense");
+            li.innerHTML = `<span>${text}</span><span>-₹${amount}</span>`;
+        }
+
+        document.getElementById("list").appendChild(li);
+
+        document.getElementById("income").innerText = income;
+        document.getElementById("expense").innerText = expense;
+        document.getElementById("balance").innerText = income - expense;
+
+        document.getElementById("text").value = "";
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Border Demonstration</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        padding: 20px;
+    }
+
+    h2{
+        margin-top: 40px;
+        color: #333;
+    }
+
+    /* 1. PROFILE CARD WITH STYLISH BACKGROUND */
+    .profile-card{
+        width: 280px;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .profile-card img{
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px solid white;
+    }
+
+    /* 2. DIFFERENT BORDER STYLES */
+    .border-demo div{
+        padding: 15px;
+        margin: 10px 0;
+        width: 300px;
+    }
+
+    .solid{ border: 2px solid black; }
+    .dashed{ border: 2px dashed red; }
+    .dotted{ border: 2px dotted green; }
+    .double{ border: 4px double blue; }
+
+    /* 3. BORDER WIDTH VARIATION */
+    .border-width{
+        border-style: solid;
+        border-width: 1px 3px 5px 8px;
+        border-color: purple;
+        padding: 15px;
+        width: 300px;
+    }
+
+    /* 4. ONLY BOTTOM BORDER */
+    .underline-box{
+        width: 300px;
+        padding: 10px;
+        border-bottom: 3px solid #007bff;
+        background: white;
+    }
+
+    /* 5. BUTTONS WITH SHORTHAND BORDERS */
+    .btn{
+        padding: 8px 15px;
+        margin: 5px;
+        cursor: pointer;
+        background: white;
+    }
+
+    .btn1{ border: 2px solid #007bff; }
+    .btn2{ border: 2px dashed #28a745; }
+    .btn3{ border: 2px double #dc3545; }
+
+    /* 6. CIRCLE AND PILL BUTTON */
+    .circle{
+        width: 80px;
+        height: 80px;
+        background: #ff6b6b;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin: 10px 0;
+    }
+
+    .pill{
+        padding: 10px 30px;
+        border-radius: 50px;
+        border: none;
+        background: #6f42c1;
+        color: white;
+    }
+
+    /* 7. CARD WITH IMAGE BORDER */
+    .image-border{
+        width: 300px;
+        padding: 20px;
+        border: 10px solid transparent;
+        border-image: url("https://i.imgur.com/9QZ7JYF.png") 30 round;
+        background: white;
+    }
+
+    /* 8. HORIZONTAL NAVIGATION MENU */
+    .nav{
+        background: white;
+        padding: 10px;
+        display: flex;
+        gap: 20px;
+    }
+
+    .nav a{
+        text-decoration: none;
+        color: #333;
+        padding-bottom: 5px;
+        border-bottom: 2px solid transparent;
+        transition: 0.3s;
+    }
+
+    .nav a:hover{
+        border-bottom: 2px solid #007bff;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h2>1. Profile Card</h2>
+<div class="profile-card">
+    <img src="https://via.placeholder.com/80">
+    <h3>Pooja</h3>
+    <p>Computer Science Student</p>
+</div>
+
+<h2>2. Border Styles</h2>
+<div class="border-demo">
+    <div class="solid">Solid Border</div>
+    <div class="dashed">Dashed Border</div>
+    <div class="dotted">Dotted Border</div>
+    <div class="double">Double Border</div>
+</div>
+
+<h2>3. Border Width Variations</h2>
+<div class="border-width">
+    Different border widths
+</div>
+
+<h2>4. Only Bottom Border</h2>
+<div class="underline-box">
+    Underline style div
+</div>
+
+<h2>5. Buttons with Shorthand Borders</h2>
+<button class="btn btn1">Button 1</button>
+<button class="btn btn2">Button 2</button>
+<button class="btn btn3">Button 3</button>
+
+<h2>6. Circle & Pill Button</h2>
+<div class="circle">Circle</div>
+<button class="pill">Pill Button</button>
+
+<h2>7. Image Border Card</h2>
+<div class="image-border">
+    This card uses an image as a border
+</div>
+
+<h2>8. Navigation Menu</h2>
+<div class="nav">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</div>
+
+</body>
+</html>
